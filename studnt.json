@@ -1,0 +1,27 @@
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "age": 22,
+    "email": "john.doe@example.com",
+    "addresses": [
+        {
+            "type": "home",
+            "street": "123 Main St",
+            "city": "Anytown",
+            "state": "CA",
+            "zip": "12345"
+        },
+        {
+            "type": "work",
+            "street": "456 Elm St",
+            "city": "Othertown",
+            "state": "NY",
+            "zip": "67890"
+        }
+    ],
+    "skills": {
+        "language": "Python",
+        "tool": "Ansible",
+        "os": "Linux"
+    }
+}
