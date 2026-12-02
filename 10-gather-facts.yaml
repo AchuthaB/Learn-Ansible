@@ -15,3 +15,4 @@
 
 #ansible_facts is a dictionary variable that contains all the facts gathered by Ansible. The debug task will print the value of ansible_facts variable. The second debug task will print some specific information from the ansible_facts variable.
 #here facts are variables that are automatically discovered by Ansible from the target hosts. Facts are gathered by the setup module and stored in the ansible_facts variable. Facts can be used to get information about the target hosts like OS, IP address, hostname, etc.
+# pipe symbol is used to print the multi-line string in the debug task. The first debug task will print the entire ansible_facts variable and the second debug task will print some specific information from the ansible_facts variable.
