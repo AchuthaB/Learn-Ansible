@@ -21,3 +21,6 @@
   - name: PLAY-2 and TASK-2
     debug:
       msg: "Hello from PLAY-2 TASK-2"
+  
+#multi playbook is a playbook that contains multiple plays. Each play can have its own hosts, tasks, and variables. 
+#The above playbook contains two plays, PLAY-1 and PLAY-2. Each play has two tasks. The first task in each play will print the message "Hello from PLAY-X TASK-Y" where X is the play number and Y is the task number.
