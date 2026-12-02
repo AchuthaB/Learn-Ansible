@@ -1,0 +1,19 @@
+- name: variables from prompt
+  hosts: local
+  connection: local
+  vars_prompt:
+  - name: username
+    prompt: Please enter your username
+    private: false
+
+  - name: password
+    prompt: Please enter your password
+    private: true
+  tasks:
+  - name: print the confidential information
+    debug:
+      msg: "username is: {{ username }}, password is {{ password }}"
+
+
+#The above playbook will prompt the user to enter the username and password. The entered values will be stored in the variables username and password respectively. The debug task will print the entered values of username and password.
+#private: true will hide the entered value of password while private: false will show the entered value of username.
