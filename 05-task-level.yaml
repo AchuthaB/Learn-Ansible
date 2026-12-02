@@ -1,0 +1,19 @@
+- name: demo on task level variables
+  hosts: local
+  connection: local
+  vars:
+    property: "100acres"
+  tasks:
+  - name: print the vars
+    debug:
+      msg: "Hi, I got {{ property }} from my father"
+
+  - name: print the vars again
+    vars:
+      property: "10acres"
+    debug:
+      msg: "Hi, I got {{ property }} from my father"
+
+
+#the first task will print the value of property variable defined at play level and the second task will print the value of property variable defined at task level.
+# task level priority is higher than play level priority. So, the second task will print the value of property variable defined at task level.
