@@ -1,0 +1,16 @@
+- name: print facts
+  hosts: local
+  connection: local
+  tasks:
+  - name: print the facts
+    debug:
+      msg: "{{ ansible_facts }}"
+
+  - name: print some info
+    debug:
+      msg: |
+        OS Family: {{ ansible_facts['os_family'] }}
+        private_ip: {{ ansible_facts.default_ipv4.address }}
+        private_ip: {{ ansible_facts['default_ipv4']['address'] }}
+
+#ansible_facts is a dictionary variable that contains all the facts gathered by Ansible. The debug task will print the value of ansible_facts variable. The second debug task will print some specific information from the ansible_facts variable.
