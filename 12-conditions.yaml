@@ -1,0 +1,23 @@
+- name: even or odd
+  hosts: local
+  connection: local
+  vars:
+    given_number: 10
+  tasks:
+  - name: is even
+    debug:
+      msg: "Given  number: {{ given_number }} is even"
+    when: given_number % 2 == 0 # expression
+
+  - name: is odd
+    debug:
+      msg: "Given  number: {{ given_number }} is odd"
+    when: given_number % 2 != 0 
+
+
+# when is a conditional statement in ansible. 
+#It is used to execute a task only when the condition is true. 
+# In this example, we are checking if the given number is even or odd using the modulo operator (%).
+# If the given number is even, the first debug task will be executed and if it is odd, the second debug task will be executed.
+
+# when should be below the debug task and it should be indented properly so that debug first checks when condition and then executes the task.
