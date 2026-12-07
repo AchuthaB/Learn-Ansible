@@ -1,0 +1,19 @@
+- name: install packages
+  hosts: local
+  connection: local
+  become: yes
+  vars:
+    packages:
+    - { name: 'nginx', state: 'absent' }
+    - { name: 'mysql', state: 'present' }
+    - { name: 'git', state: 'present' }
+  tasks:
+  - name: install packages
+    package:
+      name: "{{ item.name }}"
+      state: "{{ item.state }}"
+    loop: "{{ packages }}"
+
+
+# here item is a reserved keyword in ansible which is used to access the current item in the loop.
+# packages is a variable name which is defined in the vars section used to access the list of packages defined in the vars section one by one in the loop.
