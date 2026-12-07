@@ -1,0 +1,37 @@
+- name: demo on filters
+  hosts: local
+  connection: local
+  vars:
+    topics: Linux, Shell, Ansible, Terraform, Docker
+    names:
+    - Achutha
+    - B
+    topic: ANSIBLE
+    duration: "4"
+  tasks:
+  - name: print the name
+    debug:
+      msg: "Hi, {{ person_name | default('Ramesh') }}"
+  
+  - name: convert string to list
+    debug:
+      msg: "Topics are: {{ topics | split(',') | trim }} "
+
+  - name: convert list to string
+    debug:
+      msg: "Full name: {{ names | join(' ') }}"
+
+  - name: convert to lower case
+    debug:
+      msg: "Topic: {{ topic | lower }}"
+  
+  - name: convert to string to int
+    debug:
+      msg: "Duration: {{ duration | int }}"
+
+# here we are using filters to manipulate the data.
+# if name is not defined, then default filter will be used to print the default value.
+# split filter is used to convert string to list and join filter is used to convert list to string.
+# lower filter is used to convert string to lower case and int filter is used to convert string to int.
+# we cant write functions in ansible, but we can use filters to manipulate the data. 
+#Filters are used to modify the data before it is used in the task. Filters are applied using the pipe symbol (|) and can be chained together to perform multiple operations on the data.
