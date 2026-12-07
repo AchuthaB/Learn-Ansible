@@ -1,0 +1,27 @@
+- name: shell vs command
+  hosts: local
+  connection: local
+  tasks:
+  - name: test the command module
+    #command: cat /etc/passwd | grep ec2-user
+    shell: cat /etc/passwd | grep ec2-user
+    register: ec2_user_output
+
+  - name: print the output
+    debug:
+      msg: "{{ ec2_user_output }}"
+
+  - name: get the files
+    shell: ls -la > /tmp/files.txt
+    register: files_output
+
+  - name: print files info
+    debug:
+      msg: "{{ files_output }}"
+
+
+# here we are using command and shell module to run the linux commands.
+# command module is used to run the linux commands without using shell features like pipes, redirection, etc.
+# shell module is used to run the linux commands with using shell features like pipes, redirection, etc.
+# in command module, we cannot use pipes and redirection, but in shell module we can use pipes and redirection.
+# so for the simple tasks, we can use command module and for the complex tasks, we can use shell module.
