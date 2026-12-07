@@ -1,0 +1,24 @@
+- name: create user
+  hosts: local
+  connection: local
+  become: yes
+  tasks:
+  - name: check roboshop user exist or not
+    command: id roboshop # Linux command, when there is no ansible module exist
+    register: user_output
+    ignore_errors: true
+
+  - name: print the output
+    debug:
+      msg: "{{ user_output }}"
+
+  - name: create user
+    command: useradd roboshop
+    when: user_output.rc != 0
+
+
+# if there is no ansible module exist for a particular task, we can use command module to run the linux command.
+# register is used to store the output of the command in a variable.
+# ignore_errors is used to ignore the error and continue the playbook execution.
+# rc is a return code of the command, if the command is successful, rc will be 0, if the command fails, rc will be non-zero.
+# so we are checking the return code of the command, if it is non-zero, then we are creating the user.
