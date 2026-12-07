@@ -1,0 +1,16 @@
+- name: create user
+  connection: local
+  hosts: local
+  become: yes
+  tasks:
+  - name: create user
+    user:
+      name: roboshop 
+
+
+# here we are using user module to create a user in linux.
+# become is used to provide sudo access to the user running the playbook.
+#because we are using user module, the user will be created only if it does not exist already. 
+#If the user already exists, the task will be skipped and the playbook will continue to execute the next task.
+# idempotency is a property of ansible modules which ensures that the task will be executed only if the desired state is not already achieved.
+# idempotency comes only with ansible modules, if we use command module to create a user, the task will be executed every time the playbook is run, even if the user already exists.
